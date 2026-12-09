@@ -12,7 +12,8 @@ RUN git clone https://github.com/toposoid/toposoid-knowledge-register-web.git \
 && sbt playUpdateSecret 1> /dev/null \
 && sbt dist \
 && cd /app/toposoid-knowledge-register-web/target/universal \
-&& unzip -o toposoid-knowledge-register-web-0.7-SNAPSHOT.zip
+&& unzip -o toposoid-knowledge-register-web-0.7-SNAPSHOT.zip \
+&& mkdir -p /tmp/share
 
 COPY ./docker-entrypoint.sh /app/
 ENTRYPOINT ["/app/docker-entrypoint.sh"]
