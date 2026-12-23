@@ -17,8 +17,8 @@ This microservice provides the functionality for manual registration.
 
 
 ## Requirements
-* Docker version 20.10.x, or later
-* docker-compose version 1.22.x
+* Docker version 29.4.x, or later
+* docker-compose version 5.1.x
 * The following microservices must be running
   * toposoid/toposoid-sentence-parser-japanese-web
   * toposoid/toposoid-sentence-parser-english-web
@@ -27,6 +27,7 @@ This microservice provides the functionality for manual registration.
   * toposoid-common-image-recognition-web
   * toposoid/toposoid-contents-admin-web
   * toposoid/data-accessor-weaviate-web
+  * toposoid/data-accessor-redis-web
   * semitechnologies/weaviate
   * neo4j
 
@@ -38,7 +39,7 @@ This microservice provides the functionality for manual registration.
 
 ## Setup For Standalone
 ```bash
-docker-compose up 
+docker compose up 
 ```
 * It takes more than 20 minutes to pull the Docker image for the first time.
 
@@ -47,7 +48,7 @@ docker-compose up
 #-----------------------------------------
 #Case1 A Simple Sentence in Japanese
 #-----------------------------------------
-curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"test-user", "username":"guest", "roleId":0, "csrfToken":""}' -d '{
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-knowledge-register-web/ {print $1}') bash -c "cd /app/toposoid-knowledge-register-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
     "premiseList": [],
     "premiseLogicRelation": [],
     "claimList": [
@@ -56,16 +57,29 @@ curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STAT
             "lang": "ja_JP",
             "extentInfoJson": "{}",
             "isNegativeSentence": false,
-            "knowledgeForImages": []
+            "knowledgeForImages": [],
+            "knowledgeForTables": [],
+            "knowledgeForDocument": {
+                "id": "",
+                "filename": "",
+                "url": "",
+                "titleOfTopPage": ""
+            },
+            "documentPageReference": {
+                "pageNo": -1,
+                "references": [],
+                "tableOfContents": [],
+                "headlines": []
+            }            
         }
     ],
     "claimLogicRelation": []
-}' http://localhost:9002/regist
+}' http://localhost:9002/registerForManual
 
 #-----------------------------------------
 #Case2 Multiple Sentences in Japanese
 #-----------------------------------------
-curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"test-user", "username":"guest", "roleId":0, "csrfToken":""}' -d {
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-knowledge-register-web/ {print $1}') bash -c "cd /app/toposoid-knowledge-register-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
     "premiseList": [
         {
             "sentence": "これはテストの前提1です。",
@@ -143,12 +157,12 @@ curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STAT
             "destinationIndex": 1
         }
     ]
-}' http://localhost:9002/regist
+}' http://localhost:9002/registerForManual
 
 #-----------------------------------------
 #Case3 A Simple Sentence in English
 #-----------------------------------------
-curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"test-user", "username":"guest", "roleId":0, "csrfToken":""}' -d '{
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-knowledge-register-web/ {print $1}') bash -c "cd /app/toposoid-knowledge-register-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
     "premiseList": [],
     "premiseLogicRelation": [],
     "claimList": [
@@ -168,12 +182,12 @@ curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STAT
         }
     ],
     "claimLogicRelation": []
-}' http://localhost:9002/regist
+}' http://localhost:9002/registerForManual
 
 #-----------------------------------------
 #Case4 Multiple Sentences in English
 #-----------------------------------------
-curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"test-user", "username":"guest", "roleId":0, "csrfToken":""}' -d '{
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-knowledge-register-web/ {print $1}') bash -c "cd /app/toposoid-knowledge-register-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
     "premiseList": [
         {
             "sentence": "This is premise-1.",
@@ -258,9 +272,10 @@ curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STAT
             "destinationIndex": 1
         }
     ]
-}' http://localhost:9002/regist
+}' http://localhost:9002/registerForManual
 ```
 * Images are registered when KnowledgeForImages is set.
+* Tables are registered when KnowledgeForTables is set.
 
 ## License
 This program is offered under a commercial and under the AGPL license.
