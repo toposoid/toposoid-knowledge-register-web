@@ -3,9 +3,7 @@ This is a WEB API that works as a microservice within the toposoid project.
 Toposoid is a knowledge base construction platform.(see [Toposoid　Root Project](https://github.com/toposoid/toposoid.git))
 This microservice provides the functionality for manual registration.
 
-[![.github/workflows/action.yml](https://github.com/toposoid/toposoid-knowledge-register-web/actions/workflows/action.yml/badge.svg)](https://github.com/toposoid/toposoid-knowledge-register-web/actions/workflows/action.yml)
-
-* input
+[![.github/workflows/action-main.yml](https://github.com/toposoid/toposoid-knowledge-register-web/actions/workflows/action-main.yml/badge.svg)](https://github.com/toposoid/toposoid-knowledge-register-web/actions/workflows/action-main.yml)
 
 
 | Japanse | English |
@@ -44,11 +42,12 @@ docker compose up
 * It takes more than 20 minutes to pull the Docker image for the first time.
 
 ## Usage
+- Execute the following on the Docker host.
 ```bash
 #-----------------------------------------
 #Case1 A Simple Sentence in Japanese
 #-----------------------------------------
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-knowledge-register-web/ {print $1}') bash -c "cd /app/toposoid-knowledge-register-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
+TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-knowledge-register-web/ {print $1}') bash -c "cd /app/toposoid-knowledge-register-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
     "premiseList": [],
     "premiseLogicRelation": [],
     "claimList": [
@@ -79,7 +78,7 @@ TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /
 #-----------------------------------------
 #Case2 Multiple Sentences in Japanese
 #-----------------------------------------
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-knowledge-register-web/ {print $1}') bash -c "cd /app/toposoid-knowledge-register-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
+TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-knowledge-register-web/ {print $1}') bash -c "cd /app/toposoid-knowledge-register-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
     "premiseList": [
         {
             "sentence": "これはテストの前提1です。",
@@ -162,7 +161,7 @@ TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /
 #-----------------------------------------
 #Case3 A Simple Sentence in English
 #-----------------------------------------
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-knowledge-register-web/ {print $1}') bash -c "cd /app/toposoid-knowledge-register-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
+TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-knowledge-register-web/ {print $1}') bash -c "cd /app/toposoid-knowledge-register-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
     "premiseList": [],
     "premiseLogicRelation": [],
     "claimList": [
@@ -187,7 +186,7 @@ TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /
 #-----------------------------------------
 #Case4 Multiple Sentences in English
 #-----------------------------------------
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-knowledge-register-web/ {print $1}') bash -c "cd /app/toposoid-knowledge-register-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
+TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-knowledge-register-web/ {print $1}') bash -c "cd /app/toposoid-knowledge-register-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
     "premiseList": [
         {
             "sentence": "This is premise-1.",
